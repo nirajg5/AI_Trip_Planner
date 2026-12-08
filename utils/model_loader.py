@@ -9,7 +9,7 @@ from langchain_openai import ChatOpenAI
 
 class ConfigLoader:
     def __init__(self):
-        print(f"Loaded config.....")
+        print("Loaded config.....")
         self.config = load_config()
     
     def __getitem__(self, key):
