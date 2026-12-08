@@ -38,7 +38,14 @@ class ModelLoader(BaseModel):
             if not groq_api_key:
                 raise ValueError("GROQ_API_KEY is missing. Add it to the project .env file and restart the backend.")
             model_name = self.config["llm"]["groq"]["model_name"]
-            llm=ChatGroq(model=model_name, api_key=groq_api_key)
+            # Low reasoning effort leaves more room for the model to complete
+            # tool calls and the final answer within Groq's output budget.
+            llm = ChatGroq(
+                model=model_name,
+                api_key=groq_api_key,
+                temperature=0.1,
+                reasoning_effort="low",
+            )
         elif self.model_provider == "openai":
             print("Loading LLM from OpenAI..............")
             openai_api_key = os.getenv("OPENAI_API_KEY")

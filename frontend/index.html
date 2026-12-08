@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Planner</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Travel Planner</h1>
+        <p>Tell me where you want to go, for how long, and what you enjoy.</p>
+      </div>
+      <button id="clearBtn" class="ghost" hidden>New trip</button>
+    </header>
+
+    <main id="thread" class="thread" aria-live="polite">
+      <section id="empty" class="empty">
+        <h2>Where to?</h2>
+        <p>Start with a destination, or pick one of these.</p>
+        <div id="chips" class="chips"></div>
+      </section>
+    </main>
+
+    <form id="composer" class="composer">
+      <textarea id="input" rows="1" placeholder="e.g. Plan a trip to Goa for 5 days" aria-label="Trip request"></textarea>
+      <button id="sendBtn" class="primary" type="submit" disabled>Plan trip</button>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
