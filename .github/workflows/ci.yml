@@ -35,4 +35,4 @@ jobs:
         run: python -m compileall -q main.py agent config exception logger prompt_library src tests tools utils
 
       - name: Run automated tests
-        run: pytest -q
+        run: python -m pytest -q
