@@ -29,7 +29,7 @@ jobs:
           pip install pytest ruff
 
       - name: Run lint checks
-        run: ruff check main.py agent config exception logger prompt_library src tests tools utils
+        run: ruff check --select E4,E7,E9,F main.py agent config exception logger prompt_library src tests tools utils
 
       - name: Check Python syntax
         run: python -m compileall -q main.py agent config exception logger prompt_library src tests tools utils
