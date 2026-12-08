@@ -55,5 +55,7 @@ if submit_button and user_input.strip():
         else:
             st.error(" Bot failed to respond: " + response.text)
 
-    except Exception as e:
-        raise f"The response failed due to {e}"
+    except requests.exceptions.ConnectionError:
+        st.error("Could not connect to the backend at http://localhost:8000. Start the FastAPI server in another terminal and try again.")
+    except requests.exceptions.RequestException as e:
+        st.error(f"The request failed: {e}")
