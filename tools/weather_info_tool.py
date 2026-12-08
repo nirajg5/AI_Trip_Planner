@@ -1,4 +1,3 @@
-import os
 from utils.weather_info import WeatherForecastTool
 from langchain.tools import tool
 from typing import List
@@ -19,7 +18,8 @@ class WeatherInfoTool:
             weather_data = self.weather_service.get_current_weather(city)
             if weather_data:
                 temp = weather_data.get('main', {}).get('temp', 'N/A')
-                desc = weather_data.get('weather', [{}])[0].get('description', 'N/A')
+                weather_conditions = weather_data.get('weather') or [{}]
+                desc = weather_conditions[0].get('description', 'N/A')
                 return f"Current weather in {city}: {temp}°C, {desc}"
             return f"Could not fetch weather for {city}"
         
@@ -27,13 +27,14 @@ class WeatherInfoTool:
         def get_weather_forecast(city: str) -> str:
             """Get weather forecast for a city"""
             forecast_data = self.weather_service.get_forecast_weather(city)
-            if forecast_data and 'list' in forecast_data:
+            if forecast_data and forecast_data.get('list'):
                 forecast_summary = []
                 for i in range(len(forecast_data['list'])):
                     item = forecast_data['list'][i]
-                    date = item['dt_txt'].split(' ')[0]
-                    temp = item['main']['temp']
-                    desc = item['weather'][0]['description']
+                    date = item.get('dt_txt', 'N/A').split(' ')[0]
+                    temp = item.get('main', {}).get('temp', 'N/A')
+                    weather_conditions = item.get('weather') or [{}]
+                    desc = weather_conditions[0].get('description', 'N/A')
                     forecast_summary.append(f"{date}: {temp} degree celcius , {desc}")
                 return f"Weather forecast for {city}:\n" + "\n".join(forecast_summary)
             return f"Could not fetch forecast for {city}"
