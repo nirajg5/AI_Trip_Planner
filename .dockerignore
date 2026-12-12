@@ -1,0 +1,38 @@
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+
+# Python virtual environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+
+# Test, build, and tool artifacts
+.pytest_cache/
+.pytest_codex_tmp/
+.ruff_cache/
+.mypy_cache/
+.tox/
+build/
+dist/
+wheels/
+htmlcov/
+.coverage
+
+# Version control and editor files
+.git/
+.github/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local logs and generated graph output
+*.log
+my_graph.png
