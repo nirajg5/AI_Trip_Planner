@@ -128,7 +128,12 @@ function downloadPlan(msg) {
 }
 
 function addMessage(m) {
-  messages.push({ id: crypto.randomUUID(), createdAt: new Date().toISOString(), ...m });
+  // randomUUID() is restricted to secure contexts in some browsers. The app
+  // can also be served over plain HTTP from an EC2 public IP, so keep a fallback.
+  const id = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  messages.push({ id, createdAt: new Date().toISOString(), ...m });
   saveMessages();
 }
 
